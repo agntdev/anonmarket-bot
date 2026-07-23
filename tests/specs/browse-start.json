@@ -1,19 +1,87 @@
 [
   {
-    "name": "Browse Listings",
+    "name": "Browse Listings shows categories",
     "steps": [
       {
+        "send": { "callback": "browse:start" },
+        "expect": [
+          {
+            "method": "editMessageText",
+            "payload": {
+              "text": "Browse Digital Market.\n\nPick a category, search by keyword, or see everything available."
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Browse empty category shows empty state",
+    "steps": [
+      {
+        "send": { "callback": "browse:start" },
+        "expect": [
+          {
+            "method": "editMessageText",
+            "payload": {
+              "text": "Browse Digital Market.\n\nPick a category, search by keyword, or see everything available."
+            }
+          }
+        ]
+      },
+      {
+        "send": { "callback": "browse:cat:voucher" },
+        "expect": [
+          {
+            "method": "editMessageText",
+            "payload": {
+              "text": "No vouchers listings yet — check back later or create one."
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Browse all empty state",
+    "steps": [
+      {
+        "send": { "callback": "browse:all" },
+        "expect": [
+          {
+            "method": "editMessageText",
+            "payload": {
+              "text": "No listings available yet — be the first to create one."
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Search flow prompts for keyword",
+    "steps": [
+      {
+        "send": { "callback": "browse:search" },
+        "expect": [
+          {
+            "method": "editMessageText",
+            "payload": {
+              "text": "Send a search keyword (title or description). Type /cancel to stop."
+            }
+          }
+        ]
+      },
+      {
+        "send": { "text": "nonexistentwidgetxyz" },
         "expect": [
           {
             "method": "sendMessage",
             "payload": {
-              "text": "View available categories and search listings"
+              "text": "No listings match “nonexistentwidgetxyz”. Try another keyword or browse categories."
             }
           }
-        ],
-        "send": {
-          "callback": "browse:start"
-        }
+        ]
       }
     ]
   }

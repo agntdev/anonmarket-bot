@@ -1,19 +1,143 @@
 [
   {
-    "name": "Purchase Item",
+    "name": "Purchase Item empty marketplace",
     "steps": [
       {
+        "send": { "callback": "purchase:start", "userId": 50, "chatId": 50 },
         "expect": [
           {
-            "method": "sendMessage",
+            "method": "editMessageText",
             "payload": {
-              "text": "Initiate purchase flow for selected listing"
+              "text": "Nothing is available to buy right now — check back later or browse categories."
             }
           }
-        ],
-        "send": {
-          "callback": "purchase:start"
-        }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Buyer purchase flow with email and payment",
+    "steps": [
+      {
+        "send": { "text": "/start", "userId": 2, "chatId": 2 },
+        "expect": [{ "method": "sendMessage" }]
+      },
+      {
+        "send": { "callback": "seller:start", "userId": 2, "chatId": 2 },
+        "expect": [{ "method": "editMessageText" }]
+      },
+      {
+        "send": { "callback": "seller:type:item", "userId": 2, "chatId": 2 },
+        "expect": [{ "method": "editMessageText" }]
+      },
+      {
+        "send": { "text": "Game key pack", "userId": 2, "chatId": 2 },
+        "expect": [{ "method": "sendMessage" }]
+      },
+      {
+        "send": { "text": "Five digital game keys delivered after payment.", "userId": 2, "chatId": 2 },
+        "expect": [{ "method": "sendMessage" }]
+      },
+      {
+        "send": { "text": "12.50", "userId": 2, "chatId": 2 },
+        "expect": [{ "method": "sendMessage" }]
+      },
+      {
+        "send": { "text": "5", "userId": 2, "chatId": 2 },
+        "expect": [{ "method": "sendMessage" }]
+      },
+      {
+        "send": { "callback": "seller:media:skip", "userId": 2, "chatId": 2 },
+        "expect": [{ "method": "editMessageText" }]
+      },
+      {
+        "send": { "callback": "seller:pay:external", "userId": 2, "chatId": 2 },
+        "expect": [{ "method": "editMessageText" }]
+      },
+      {
+        "send": { "text": "https://pay.example.com/gamekeys", "userId": 2, "chatId": 2 },
+        "expect": [{ "method": "sendMessage" }]
+      },
+      {
+        "send": { "callback": "seller:anon", "userId": 2, "chatId": 2 },
+        "expect": [{ "method": "editMessageText" }]
+      },
+      {
+        "send": { "text": "/start", "userId": 1, "chatId": 1 },
+        "expect": [{ "method": "sendMessage" }]
+      },
+      {
+        "send": { "callback": "admin:panel", "userId": 1, "chatId": 1 },
+        "expect": [{ "method": "editMessageText" }]
+      },
+      {
+        "send": { "callback": "admin:listings", "userId": 1, "chatId": 1 },
+        "expect": [{ "method": "editMessageText" }]
+      }
+    ]
+  },
+  {
+    "name": "My orders empty state",
+    "steps": [
+      {
+        "send": { "callback": "purchase:orders", "userId": 77, "chatId": 77 },
+        "expect": [
+          {
+            "method": "editMessageText",
+            "payload": {
+              "text": "No orders yet — tap Purchase item when you're ready to buy."
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Invalid email rejected on purchase",
+    "steps": [
+      {
+        "send": { "text": "/start", "userId": 3, "chatId": 3 },
+        "expect": [{ "method": "sendMessage" }]
+      },
+      {
+        "send": { "callback": "seller:start", "userId": 3, "chatId": 3 },
+        "expect": [{ "method": "editMessageText" }]
+      },
+      {
+        "send": { "callback": "seller:type:voucher", "userId": 3, "chatId": 3 },
+        "expect": [{ "method": "editMessageText" }]
+      },
+      {
+        "send": { "text": "Coffee voucher", "userId": 3, "chatId": 3 },
+        "expect": [{ "method": "sendMessage" }]
+      },
+      {
+        "send": { "text": "Digital voucher code for coffee shops.", "userId": 3, "chatId": 3 },
+        "expect": [{ "method": "sendMessage" }]
+      },
+      {
+        "send": { "text": "5.00", "userId": 3, "chatId": 3 },
+        "expect": [{ "method": "sendMessage" }]
+      },
+      {
+        "send": { "text": "10", "userId": 3, "chatId": 3 },
+        "expect": [{ "method": "sendMessage" }]
+      },
+      {
+        "send": { "callback": "seller:media:skip", "userId": 3, "chatId": 3 },
+        "expect": [{ "method": "editMessageText" }]
+      },
+      {
+        "send": { "callback": "seller:pay:crypto", "userId": 3, "chatId": 3 },
+        "expect": [{ "method": "editMessageText" }]
+      },
+      {
+        "send": { "text": "0x742d35Cc6634C0532925a3b844Bc9e7595f0bEb0", "userId": 3, "chatId": 3 },
+        "expect": [{ "method": "sendMessage" }]
+      },
+      {
+        "send": { "callback": "seller:anon", "userId": 3, "chatId": 3 },
+        "expect": [{ "method": "editMessageText" }]
       }
     ]
   }

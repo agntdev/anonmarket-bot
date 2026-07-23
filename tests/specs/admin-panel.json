@@ -1,0 +1,157 @@
+[
+  {
+    "name": "Admin panel opens for bootstrap admin",
+    "steps": [
+      {
+        "send": { "text": "/start", "userId": 1, "chatId": 1 },
+        "expect": [{ "method": "sendMessage" }]
+      },
+      {
+        "send": { "callback": "admin:panel", "userId": 1, "chatId": 1 },
+        "expect": [
+          {
+            "method": "editMessageText",
+            "payload": {
+              "text": "Admin panel\n\nCommission rate: 40%\nModerate listings, orders, and messages below."
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Non-admin is denied",
+    "steps": [
+      {
+        "send": { "text": "/start", "userId": 88, "chatId": 88 },
+        "expect": [{ "method": "sendMessage" }]
+      },
+      {
+        "send": { "callback": "admin:panel", "userId": 88, "chatId": 88 },
+        "expect": [
+          {
+            "method": "editMessageText",
+            "payload": {
+              "text": "Admin tools are limited to authorized accounts. If you're the owner, open your admin invite link or set ADMIN_TELEGRAM_IDS."
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Admin moderate listing approve and commission settings",
+    "steps": [
+      {
+        "send": { "text": "/start", "userId": 1, "chatId": 1 },
+        "expect": [{ "method": "sendMessage" }]
+      },
+      {
+        "send": { "callback": "seller:start", "userId": 1, "chatId": 1 },
+        "expect": [{ "method": "editMessageText" }]
+      },
+      {
+        "send": { "callback": "seller:type:service", "userId": 1, "chatId": 1 },
+        "expect": [{ "method": "editMessageText" }]
+      },
+      {
+        "send": { "text": "SEO audit report", "userId": 1, "chatId": 1 },
+        "expect": [{ "method": "sendMessage" }]
+      },
+      {
+        "send": { "text": "Full site SEO audit PDF within 48 hours.", "userId": 1, "chatId": 1 },
+        "expect": [{ "method": "sendMessage" }]
+      },
+      {
+        "send": { "text": "99.00", "userId": 1, "chatId": 1 },
+        "expect": [{ "method": "sendMessage" }]
+      },
+      {
+        "send": { "text": "2", "userId": 1, "chatId": 1 },
+        "expect": [{ "method": "sendMessage" }]
+      },
+      {
+        "send": { "callback": "seller:media:skip", "userId": 1, "chatId": 1 },
+        "expect": [{ "method": "editMessageText" }]
+      },
+      {
+        "send": { "callback": "seller:pay:crypto", "userId": 1, "chatId": 1 },
+        "expect": [{ "method": "editMessageText" }]
+      },
+      {
+        "send": { "text": "TXyzadminwalletaddress1234567890abc", "userId": 1, "chatId": 1 },
+        "expect": [{ "method": "sendMessage" }]
+      },
+      {
+        "send": { "callback": "seller:anon", "userId": 1, "chatId": 1 },
+        "expect": [{ "method": "editMessageText" }]
+      },
+      {
+        "send": { "callback": "admin:panel", "userId": 1, "chatId": 1 },
+        "expect": [
+          {
+            "method": "editMessageText",
+            "payload": {
+              "text": "Admin panel\n\nCommission rate: 40%\nModerate listings, orders, and messages below."
+            }
+          }
+        ]
+      },
+      {
+        "send": { "callback": "admin:listings", "userId": 1, "chatId": 1 },
+        "expect": [{ "method": "editMessageText" }]
+      },
+      {
+        "send": { "callback": "admin:commissions", "userId": 1, "chatId": 1 },
+        "expect": [{ "method": "editMessageText" }]
+      },
+      {
+        "send": { "callback": "admin:settings", "userId": 1, "chatId": 1 },
+        "expect": [
+          {
+            "method": "editMessageText",
+            "payload": {
+              "text": "Settings\n\nCommission: 40%\n\nTap a rate to update (applies to new orders)."
+            }
+          }
+        ]
+      },
+      {
+        "send": { "callback": "admin:crate:40", "userId": 1, "chatId": 1 },
+        "expect": [
+          {
+            "method": "editMessageText",
+            "payload": {
+              "text": "Commission rate set to 40%. New orders use this rate. Payouts remain manual."
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Admin messages queue after contact",
+    "steps": [
+      {
+        "send": { "callback": "admin:contact", "userId": 15, "chatId": 15 },
+        "expect": [{ "method": "editMessageText" }]
+      },
+      {
+        "send": {
+          "text": "Dispute: item not as described in listing.",
+          "userId": 15,
+          "chatId": 15
+        },
+        "expect": [{ "method": "sendMessage" }]
+      },
+      {
+        "send": { "text": "/start", "userId": 1, "chatId": 1 },
+        "expect": [{ "method": "sendMessage" }]
+      },
+      {
+        "send": { "callback": "admin:messages", "userId": 1, "chatId": 1 },
+        "expect": [{ "method": "editMessageText" }]
+      }
+    ]
+  }
+]

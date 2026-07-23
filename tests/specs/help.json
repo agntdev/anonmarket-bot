@@ -1,6 +1,6 @@
 [
   {
-    "name": "/help explains the bot in plain language",
+    "name": "/help explains Digital Market",
     "steps": [
       {
         "send": { "text": "/help" },
@@ -8,7 +8,7 @@
           {
             "method": "sendMessage",
             "payload": {
-              "text": "ℹ️ Tap /start to open the menu, then pick what you want from the buttons.\n\nEverything in this bot is reachable by tapping — you don't need to remember any commands."
+              "text": "Digital Market is a public marketplace for digital goods.\n\n• Browse — categories and search\n• Create listing — sell a service, item, or voucher\n• Purchase — buy with email + crypto or payment link\n• Contact admin — support and disputes\n\nBuyers need an email to purchase. Sellers may post anonymously. All messaging is admin-mediated — no direct buyer–seller chat.\n\nTap /start to open the menu."
             }
           }
         ]

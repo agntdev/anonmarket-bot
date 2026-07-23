@@ -1,0 +1,187 @@
+[
+  {
+    "name": "Full purchase with approve browse email payment and admin complete",
+    "steps": [
+      {
+        "send": { "text": "/start", "userId": 1, "chatId": 1 },
+        "expect": [{ "method": "sendMessage" }]
+      },
+      {
+        "send": { "callback": "seller:start", "userId": 20, "chatId": 20 },
+        "expect": [{ "method": "editMessageText" }]
+      },
+      {
+        "send": { "callback": "seller:type:item", "userId": 20, "chatId": 20 },
+        "expect": [{ "method": "editMessageText" }]
+      },
+      {
+        "send": { "text": "Premium icon set", "userId": 20, "chatId": 20 },
+        "expect": [{ "method": "sendMessage" }]
+      },
+      {
+        "send": { "text": "200 SVG icons for apps and websites.", "userId": 20, "chatId": 20 },
+        "expect": [{ "method": "sendMessage" }]
+      },
+      {
+        "send": { "text": "25.00", "userId": 20, "chatId": 20 },
+        "expect": [{ "method": "sendMessage" }]
+      },
+      {
+        "send": { "text": "4", "userId": 20, "chatId": 20 },
+        "expect": [{ "method": "sendMessage" }]
+      },
+      {
+        "send": { "callback": "seller:media:skip", "userId": 20, "chatId": 20 },
+        "expect": [{ "method": "editMessageText" }]
+      },
+      {
+        "send": { "callback": "seller:pay:crypto", "userId": 20, "chatId": 20 },
+        "expect": [{ "method": "editMessageText" }]
+      },
+      {
+        "send": { "text": "bc1qar0srrr7xfkvy5l643lydnw9re59gtzzwf5mdq", "userId": 20, "chatId": 20 },
+        "expect": [{ "method": "sendMessage" }]
+      },
+      {
+        "send": { "callback": "seller:reg", "userId": 20, "chatId": 20 },
+        "expect": [
+          {
+            "method": "editMessageText",
+            "payload": {
+              "text": "Send the email to register this seller account (temp-mail allowed)."
+            }
+          }
+        ]
+      },
+      {
+        "send": { "text": "seller@example.com", "userId": 20, "chatId": 20 },
+        "expect": [
+          {
+            "method": "sendMessage",
+            "payload": {
+              "text": "Listing submitted for admin approval.\n\nTitle: Premium icon set\nPrice: 25.00 USD\nRegistered email: seller@example.com\n\nYou'll be notified when it's approved."
+            }
+          }
+        ]
+      },
+      {
+        "send": { "callback": "admin:listings", "userId": 1, "chatId": 1 },
+        "expect": [{ "method": "editMessageText" }]
+      },
+      {
+        "send": { "callback": "admin:approve_all", "userId": 1, "chatId": 1 },
+        "expect": [
+          {
+            "method": "editMessageText",
+            "payload": {
+              "text": "Approved 1 listing(s). They are now available to buyers."
+            }
+          }
+        ]
+      },
+      {
+        "send": { "callback": "browse:cat:item", "userId": 30, "chatId": 30 },
+        "expect": [
+          {
+            "method": "editMessageText",
+            "payload": {
+              "text": "Items — 1 available. Tap one for details."
+            }
+          }
+        ]
+      },
+      {
+        "send": { "callback": "purchase:start", "userId": 30, "chatId": 30 },
+        "expect": [
+          {
+            "method": "editMessageText",
+            "payload": {
+              "text": "Purchase an item.\n\nPick a listing below, or browse first to find what you want."
+            }
+          }
+        ]
+      },
+      {
+        "send": { "callback": "purchase:first", "userId": 30, "chatId": 30 },
+        "expect": [
+          {
+            "method": "editMessageText",
+            "payload": {
+              "text": "Buying: Premium icon set (25.00 USD).\n\nSend your email for the receipt and delivery (temp-mail is fine)."
+            }
+          }
+        ]
+      },
+      {
+        "send": { "text": "not-an-email", "userId": 30, "chatId": 30 },
+        "expect": [
+          {
+            "method": "sendMessage",
+            "payload": {
+              "text": "That email doesn't look valid. Check the spelling and send again (temp-mail is fine)."
+            }
+          }
+        ]
+      },
+      {
+        "send": { "text": "buyer@tempmail.com", "userId": 30, "chatId": 30 },
+        "expect": [
+          {
+            "method": "sendMessage",
+            "payload": {
+              "text": "Email saved. Pay via the seller's crypto address, or choose:"
+            }
+          }
+        ]
+      },
+      {
+        "send": { "callback": "purchase:pay:crypto", "userId": 30, "chatId": 30 },
+        "expect": [
+          {
+            "method": "editMessageText",
+            "payload": {
+              "text": "Order created: Premium icon set\nPrice: 25.00 USD\nEmail: buyer@tempmail.com\n\nSend payment to this crypto address:\nbc1qar0srrr7xfkvy5l643lydnw9re59gtzzwf5mdq\n\nAfter you pay, tap “I've paid” so admin can verify."
+            }
+          }
+        ]
+      },
+      {
+        "send": { "callback": "purchase:paid_latest", "userId": 30, "chatId": 30 },
+        "expect": [
+          {
+            "method": "editMessageText",
+            "payload": {
+              "text": "Thanks — we've told admin you paid. They'll verify and update your order. You'll get a receipt by email when it's confirmed."
+            }
+          }
+        ]
+      },
+      {
+        "send": { "callback": "admin:orders", "userId": 1, "chatId": 1 },
+        "expect": [
+          {
+            "method": "editMessageText",
+            "payload": {
+              "text": "1 open order(s). Tap one to update status."
+            }
+          }
+        ]
+      },
+      {
+        "send": { "callback": "admin:complete_latest", "userId": 1, "chatId": 1 },
+        "expect": [
+          {
+            "method": "editMessageText",
+            "payload": {
+              "text": "Order completed. Commission recorded: 10.00 USD (40%). Seller net: 15.00. Payouts are manual."
+            }
+          }
+        ]
+      },
+      {
+        "send": { "callback": "admin:commissions", "userId": 1, "chatId": 1 },
+        "expect": [{ "method": "editMessageText" }]
+      }
+    ]
+  }
+]
