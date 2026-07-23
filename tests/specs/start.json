@@ -1,13 +1,47 @@
 [
   {
-    "name": "/start replies with the welcome + main menu",
+    "name": "/start replies with marketplace welcome + main menu",
     "steps": [
       {
         "send": { "text": "/start" },
         "expect": [
           {
             "method": "sendMessage",
-            "payload": { "text": "👋 Welcome! Tap a button below to get started." }
+            "payload": {
+              "text": "Welcome to Digital Market.\n\nBrowse digital services, items, and vouchers — or list your own. Tap a button to begin."
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Back to menu re-renders welcome",
+    "steps": [
+      {
+        "send": { "callback": "menu:main" },
+        "expect": [
+          {
+            "method": "editMessageText",
+            "payload": {
+              "text": "Welcome to Digital Market.\n\nBrowse digital services, items, and vouchers — or list your own. Tap a button to begin."
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "/cancel clears flow",
+    "steps": [
+      {
+        "send": { "text": "/cancel" },
+        "expect": [
+          {
+            "method": "sendMessage",
+            "payload": {
+              "text": "Cancelled. Tap /start for the menu."
+            }
           }
         ]
       }

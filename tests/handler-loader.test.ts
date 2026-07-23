@@ -3,6 +3,10 @@ import { readFileSync } from "node:fs";
 import { buildBot } from "../src/bot.js";
 import { runSpecs, parseBotSpec } from "../src/toolkit/index.js";
 
+if (!process.env.ADMIN_TELEGRAM_IDS) {
+  process.env.ADMIN_TELEGRAM_IDS = "1";
+}
+
 describe("buildBot handler loader", () => {
   it("loads src/handlers/start.ts so /start replies via the harness", async () => {
     const raw = JSON.parse(
@@ -20,7 +24,7 @@ describe("buildBot handler loader", () => {
         name: "unknown text hits the fallback",
         steps: [
           { send: { text: "qwerty" },
-            expect: [{ method: "sendMessage", payload: { text: "Sorry, I didn't understand that. Try /help." } }] },
+            expect: [{ method: "sendMessage", payload: { text: "Sorry, I didn't understand that. Try /help or /start." } }] },
         ],
       }),
     ]);

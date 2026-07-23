@@ -1,19 +1,48 @@
 [
   {
-    "name": "Contact Admin",
+    "name": "Contact Admin starts message flow",
     "steps": [
       {
+        "send": { "callback": "admin:contact" },
+        "expect": [
+          {
+            "method": "editMessageText",
+            "payload": {
+              "text": "Contact admin for support or disputes.\n\nSend your message in one reply. Include order details if you have them. Admin will review and may forward to the seller."
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "User message is stored and confirmed",
+    "steps": [
+      {
+        "send": { "callback": "admin:contact", "userId": 12, "chatId": 12 },
+        "expect": [
+          {
+            "method": "editMessageText",
+            "payload": {
+              "text": "Contact admin for support or disputes.\n\nSend your message in one reply. Include order details if you have them. Admin will review and may forward to the seller."
+            }
+          }
+        ]
+      },
+      {
+        "send": {
+          "text": "I paid but have not received my digital item yet.",
+          "userId": 12,
+          "chatId": 12
+        },
         "expect": [
           {
             "method": "sendMessage",
             "payload": {
-              "text": "Send message to admin for support or disputes"
+              "text": "Message sent to admin. You'll hear back here when they respond."
             }
           }
-        ],
-        "send": {
-          "callback": "admin:contact"
-        }
+        ]
       }
     ]
   }

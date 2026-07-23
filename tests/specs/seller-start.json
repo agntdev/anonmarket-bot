@@ -1,19 +1,152 @@
 [
   {
-    "name": "Create Listing",
+    "name": "Create Listing begins guided form",
     "steps": [
       {
+        "send": { "callback": "seller:start" },
+        "expect": [
+          {
+            "method": "editMessageText",
+            "payload": {
+              "text": "Create a listing.\n\nChoose the type — service, item, or voucher. You'll set title, description, price, quantity, and payment details next."
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Seller listing creation flow anonymous",
+    "steps": [
+      {
+        "send": { "callback": "seller:start" },
+        "expect": [
+          {
+            "method": "editMessageText",
+            "payload": {
+              "text": "Create a listing.\n\nChoose the type — service, item, or voucher. You'll set title, description, price, quantity, and payment details next."
+            }
+          }
+        ]
+      },
+      {
+        "send": { "callback": "seller:type:service" },
+        "expect": [
+          {
+            "method": "editMessageText",
+            "payload": {
+              "text": "Send the listing title (max 80 characters)."
+            }
+          }
+        ]
+      },
+      {
+        "send": { "text": "Logo design package" },
         "expect": [
           {
             "method": "sendMessage",
             "payload": {
-              "text": "Begin the guided listing creation form"
+              "text": "Send a short description (what the buyer gets)."
             }
           }
-        ],
-        "send": {
-          "callback": "seller:start"
-        }
+        ]
+      },
+      {
+        "send": { "text": "Three logo concepts plus source files delivered by email." },
+        "expect": [
+          {
+            "method": "sendMessage",
+            "payload": {
+              "text": "Send the price in USD (e.g. 19.99)."
+            }
+          }
+        ]
+      },
+      {
+        "send": { "text": "49.00" },
+        "expect": [
+          {
+            "method": "sendMessage",
+            "payload": {
+              "text": "How many units are available? Send a whole number (1 or more)."
+            }
+          }
+        ]
+      },
+      {
+        "send": { "text": "3" },
+        "expect": [
+          {
+            "method": "sendMessage",
+            "payload": {
+              "text": "Optional: send a media URL (https…) or photo caption, or tap Skip."
+            }
+          }
+        ]
+      },
+      {
+        "send": { "callback": "seller:media:skip" },
+        "expect": [
+          {
+            "method": "editMessageText",
+            "payload": {
+              "text": "How will buyers pay?"
+            }
+          }
+        ]
+      },
+      {
+        "send": { "callback": "seller:pay:crypto" },
+        "expect": [
+          {
+            "method": "editMessageText",
+            "payload": {
+              "text": "Send the cryptocurrency wallet address buyers should pay to."
+            }
+          }
+        ]
+      },
+      {
+        "send": { "text": "bc1qxy2kgdygjrsqtzq2n0yrf2493p83kkfjhx0wlh" },
+        "expect": [
+          {
+            "method": "sendMessage",
+            "payload": {
+              "text": "Post anonymously, or register with an email for this seller account."
+            }
+          }
+        ]
+      },
+      {
+        "send": { "callback": "seller:anon" },
+        "expect": [
+          {
+            "method": "editMessageText",
+            "payload": {
+              "text": "Listing submitted for admin approval.\n\nTitle: Logo design package\nPrice: 49.00 USD\nPosted anonymously.\n\nYou'll be notified when it's approved."
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "My listings empty then shows after create",
+    "steps": [
+      {
+        "send": { "text": "/start", "userId": 99, "chatId": 99 },
+        "expect": [{ "method": "sendMessage" }]
+      },
+      {
+        "send": { "callback": "seller:mine", "userId": 99, "chatId": 99 },
+        "expect": [
+          {
+            "method": "editMessageText",
+            "payload": {
+              "text": "You have no listings yet — tap Create listing to post one."
+            }
+          }
+        ]
       }
     ]
   }
